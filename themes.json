@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "about": "ספריית ערכות עיצוב משותפת. אי בוחר ערכה לפי מזהה, ומשתמש בצבעים ובנכסים שכבר קיימים.",
+  "themes": {
+    "default": {
+      "label": "ברירת מחדל",
+      "colors": {
+        "sky": "#dbeafe",
+        "bg": "#f8fafc",
+        "ink": "#1e293b",
+        "accent": "#2563eb",
+        "accentDark": "#1e40af",
+        "soft": "#e0e7ff",
+        "warm": "#fcd34d",
+        "card": "#ffffff",
+        "muted": "#64748b"
+      },
+      "art": {
+        "map": "art/themes/nile/map.png",
+        "thumb": "art/themes/nile/island-thumb.png",
+        "title": "art/themes/nile/title-bg.png"
+      }
+    },
+    "nile": {
+      "label": "לאורך היאור – מצרים בצמר ולבד",
+      "colors": {
+        "sky": "#cfe9f3",
+        "bg": "#fbf3e2",
+        "ink": "#3b2a1e",
+        "accent": "#2f7f9c",
+        "accentDark": "#1f5d74",
+        "soft": "#e7f2f6",
+        "warm": "#f2c14e",
+        "card": "#ffffff",
+        "muted": "#7a6650"
+      },
+      "art": {
+        "map": "art/themes/nile/map.png",
+        "thumb": "art/themes/nile/island-thumb.png",
+        "title": "art/themes/nile/title-bg.png"
+      }
+    }
+  }
+}

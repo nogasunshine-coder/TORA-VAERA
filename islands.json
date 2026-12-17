@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "about": "רשימת האיים. world = מיקום באחוזים על איור מפת העולם (מרכז האי).",
+  "islands": [
+    { "id": "vaera", "file": "vaera.json", "world": [50, 40], "thumb": "art/themes/nile/island-thumb.png" }
+  ]
+}
