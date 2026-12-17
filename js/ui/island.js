@@ -43,18 +43,25 @@ export default {
     const P = isl.map.path.map(q => [q[0] * VB_W / 100, q[1] * VB_H / 100]);
     const target = allDone ? (isl.finale && isl.finale.pos) : (currentIdx >= 0 ? isl.stations[currentIdx].pos : null);
     const cut = target ? nearestIndex(isl.map.path, target) : 0;
-    [['trail-edge', P], ['trail', P], ['trail walked', P.slice(0, cut + 1)], ['trail-dots', P]].forEach(l => {
-      if (l[1].length < 2) return;
-      const el = document.createElementNS(svgNS, 'path'); el.setAttribute('d', smooth(l[1])); el.setAttribute('class', l[0]); svg.appendChild(el);
-    });
-    map.appendChild(svg);
+    const stone = theme.art && theme.art.station; // ערכה עם אבן דרך (nile): תחנות ושביל מאבנים במקום שביל מצויר
+    if (stone) {
+      stonePath(isl.map.path, cut, isl.stations.map(s => s.pos).concat(isl.finale ? [isl.finale.pos] : [])).forEach(q =>
+        map.appendChild(img(stone, '', 'path-stone' + (q.walked ? ' walked' : ''), null)).setAttribute('style', pos([q.x, q.y])));
+    } else {
+      [['trail-edge', P], ['trail', P], ['trail walked', P.slice(0, cut + 1)], ['trail-dots', P]].forEach(l => {
+        if (l[1].length < 2) return;
+        const el = document.createElementNS(svgNS, 'path'); el.setAttribute('d', smooth(l[1])); el.setAttribute('class', l[0]); svg.appendChild(el);
+      });
+      map.appendChild(svg);
+    }
 
     isl.stations.forEach((s, i) => {
       const state = st.stationsDone.indexOf(s.id) >= 0 ? 'done' : (i === currentIdx ? 'current' : 'locked');
       const label = s.title + ' – ' + (state === 'done' ? 'הושלמה. אפשר להתאמן שוב' : state === 'current' ? 'התחנה הבאה' : 'נעולה');
-      map.appendChild(h('button', { class: 'station ' + state, type: 'button', style: pos(s.pos), 'aria-label': label,
+      map.appendChild(h('button', { class: 'station ' + state + (stone ? ' on-stone' : ''), type: 'button', style: pos(s.pos), 'aria-label': label,
         onclick: () => tapStation(ctx, isl, s, state, wrap) },
-        img('art/shared/station-' + state + '.svg', '', 'marker'),
+        stone ? h('span', { class: 'stone-wrap' }, img(stone, '', 'marker stone'), state === 'locked' ? icon('lock', 'st-lock') : icon('flag', 'st-flag ' + state), state === 'done' ? icon('check', 'st-done') : null)
+          : img('art/shared/station-' + state + '.svg', '', 'marker'),
         h('span', { class: 'sign' }, state === 'done' ? icon('check', 'st-chk') : null, s.title)));
     });
     if (isl.finale) {
@@ -62,7 +69,7 @@ export default {
       map.appendChild(h('button', { class: 'station finale ' + fState, type: 'button', style: pos(isl.finale.pos),
         'aria-label': isl.finale.title + (fState === 'locked' ? ' – נפתח אחרי כל התחנות' : fState === 'open' ? ' – האוצר נפתח' : ' – מוכן!'),
         onclick: () => tapFinale(ctx, isl, fState, wrap) },
-        img('art/shared/chest-' + (fState === 'open' ? 'open' : 'closed') + '.svg', '', 'marker chest'),
+        img('art/shared/chest-' + (fState === 'open' ? 'open' : 'closed') + '.png', '', 'marker chest'),
         h('span', { class: 'sign', text: isl.finale.title })));
     }
     // הדמות עומדת ליד המשטח של התחנה הנוכחית (עוגן: מרכז-תחתית הדמות)
@@ -93,6 +100,29 @@ function smooth(p) {
     d += ' C' + c1[0].toFixed(1) + ',' + c1[1].toFixed(1) + ' ' + c2[0].toFixed(1) + ',' + c2[1].toFixed(1) + ' ' + c[0].toFixed(1) + ',' + c[1].toFixed(1);
   }
   return d;
+}
+
+/** אבנים קטנות לאורך השביל (Catmull-Rom), במרווח קבוע ביחידות של אחוזי מפה; מדלגים ליד התחנות. */
+function stonePath(path, cut, avoid) {
+  const out = [], SPACING = 3.2, CLEAR = 4.6;
+  const sx = 1, sy = 0.75; // המפה ביחס 3:4 – מרחק אמיתי
+  let acc = SPACING / 2;
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = path[i - 1] || path[i], b = path[i], c = path[i + 1], e = path[i + 2] || c;
+    const c1 = [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6], c2 = [c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6];
+    let prev = b;
+    for (let k = 1; k <= 24; k++) {
+      const t = k / 24, u = 1 - t;
+      const p = [u * u * u * b[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * c[0], u * u * u * b[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * c[1]];
+      acc += Math.sqrt(Math.pow((p[0] - prev[0]) * sx, 2) + Math.pow((p[1] - prev[1]) * sy, 2)); prev = p;
+      if (acc >= SPACING) {
+        acc = 0;
+        const near = avoid.some(q => Math.sqrt(Math.pow((q[0] - p[0]) * sx, 2) + Math.pow((q[1] - p[1]) * sy, 2)) < CLEAR);
+        if (!near) out.push({ x: +p[0].toFixed(1), y: +p[1].toFixed(1), walked: i < cut });
+      }
+    }
+  }
+  return out;
 }
 
 function pos(q) { return 'left:' + q[0] + '%;top:' + q[1] + '%'; }

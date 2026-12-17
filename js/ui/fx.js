@@ -30,11 +30,11 @@ function ensure() {
   cv = document.createElement('canvas'); cv.className = 'fx-canvas'; cv.setAttribute('aria-hidden', 'true');
   document.body.appendChild(cv); cx = cv.getContext('2d');
 }
-export function burst(n) {
+export function burst(n, oy) {
   if (isReduced()) return;
   ensure(); n = n || 50; cv.width = innerWidth; cv.height = innerHeight;
   const cols = ['#ffd66b', '#2f8f5b', '#7dd3fc', '#fb923c', '#f472b6', '#a78bfa'];
-  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 7; parts.push({ x: innerWidth / 2, y: innerHeight * 0.45, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 5, r: 5 + Math.random() * 6, c: cols[i % cols.length], life: 80 + Math.random() * 40 }); }
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 7; parts.push({ x: innerWidth / 2, y: innerHeight * (oy || 0.45), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 5, r: 5 + Math.random() * 6, c: cols[i % cols.length], life: 80 + Math.random() * 40 }); }
   if (!raf) loop();
 }
 function loop() {

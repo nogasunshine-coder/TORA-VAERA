@@ -20,25 +20,28 @@ export default {
     main.appendChild(wrap);
 
     wrap.appendChild(h('div', { class: 'logo' },
-      h('div', { class: 'logo-badge', text: 'NI · איי הלמידה' }),
+      img('art/ui/ni-logo-flat.png', 'NI', 'ni-logo'),
       h('h1', { class: 'logo-title', text: isl.title }),
       isl.subtitle ? h('p', { text: isl.subtitle }) : null));
 
     const fresh = !st.stationsDone.length && !st.session;
     wrap.appendChild(h('div', { class: 'title-guide' },
       img('art/shared/guide-happy.png', '', 'guide big'),
-      h('div', { class: 'bubble' }, fresh ? 'היי! אני ג׳רלד 🐉 בואי נצא יחד למסע לאורך היאור, ונתכונן למבחן!' :
+      h('div', { class: 'bubble' }, fresh ? 'היי! אני ג׳רלד. בואי נצא יחד למסע לאורך היאור, ונתכונן למבחן!' :
         'איזה כיף שחזרת! ' + st.stationsDone.length + ' מתוך ' + isl.stations.length + ' תחנות כבר מאחורינו.')));
 
-    const avs = h('div', { class: 'avs pick', role: 'radiogroup', 'aria-label': 'הדמות שלך במסע' });
-    AVATARS.forEach(a => {
+    const dock = theme.art && theme.art.dock; // מזח (nile): הדמויות עומדות עליו בשתי שורות
+    const avs = h('div', { class: 'avs pick' + (dock ? ' on-dock' : ''), role: 'radiogroup', 'aria-label': 'הדמות שלך במסע' });
+    const rows = dock ? [h('div', { class: 'dock-row back' }), h('div', { class: 'dock-row front' })] : null;
+    if (dock) { avs.appendChild(img(dock, '', 'dock-art')); rows.forEach(r => avs.appendChild(r)); }
+    AVATARS.forEach((a, ai) => {
       const b = h('button', { type: 'button', class: 'avb' + (p.avatar === a ? ' on' : ''), role: 'radio', 'aria-checked': p.avatar === a ? 'true' : 'false', 'aria-label': 'דמות ' + a.slice(1) }, avatarImg(a));
       b.addEventListener('click', () => {
         p.avatar = a; store.save(); snd.tap();
         avs.querySelectorAll('.avb').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
         b.classList.add('on'); b.setAttribute('aria-checked', 'true'); ctx.header();
       });
-      avs.appendChild(b);
+      (rows ? rows[ai < 4 ? 0 : 1] : avs).appendChild(b);
     });
     wrap.appendChild(h('div', { class: 'pick' }, h('h2', { class: 'pick-h', text: 'מי יוצאת למסע?' }), avs));
 

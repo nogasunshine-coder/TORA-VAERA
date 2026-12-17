@@ -47,8 +47,8 @@ function header() {
     else bar.appendChild(h('button', { class: 'chip who', type: 'button', 'aria-label': 'החלפת שחקנית (' + displayName(p) + ')', onclick: () => { snd.tap(); ctx.pid = null; go('profiles'); } },
       avatarFace(p.avatar, 'av'), h('span', { text: displayName(p) })));
     bar.appendChild(h('span', { class: 'sp' }));
-    bar.appendChild(h('span', { class: 'chip pill', 'aria-label': 'יהלומים: ' + prog.gemCount(p.id) }, img('art/shared/gem.svg', '', 'ci'), h('b', { text: String(prog.gemCount(p.id)) })));
-    bar.appendChild(h('span', { class: 'chip pill', 'aria-label': 'כוכבי אימון: ' + prog.starCount(p.id) }, img('art/shared/star.svg', '', 'ci'), h('b', { text: String(prog.starCount(p.id)) })));
+    bar.appendChild(h('span', { class: 'chip pill', 'aria-label': 'יהלומים: ' + prog.gemCount(p.id) }, img('art/shared/gem.png', '', 'ci'), h('b', { text: String(prog.gemCount(p.id)) })));
+    bar.appendChild(h('span', { class: 'chip pill', 'aria-label': 'כוכבי אימון: ' + prog.starCount(p.id) }, img('art/shared/star.png', '', 'ci'), h('b', { text: String(prog.starCount(p.id)) })));
     const on = p.settings.sound;
     bar.appendChild(h('button', { class: 'chip btn', type: 'button', 'aria-pressed': on ? 'true' : 'false', 'aria-label': on ? 'השתקת צלילים' : 'הפעלת צלילים',
       onclick: () => { p.settings.sound = !p.settings.sound; store.save(); applyProfileSettings(); header(); snd.tap(); } }, icon(on ? 'sound' : 'mute')));

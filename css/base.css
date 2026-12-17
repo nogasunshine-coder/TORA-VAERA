@@ -352,3 +352,43 @@ body.screen-title { overflow-x: hidden; }
 }
 /* אי וארא: רקע הדף בגווני שמיים וחול, כמו המפה */
 body { background-color: #fbf3e2; background-image: linear-gradient(180deg, #cfe9f3 0, #fbf3e2 460px); }
+
+/* ===================== ליטוש וארא ===================== */
+/* לוגו NI קטן על שלט הפתיחה */
+.ni-logo { display: block; width: 92px; height: auto; margin: 0 auto 8px; border-radius: 12px; box-shadow: 0 2px 6px rgba(40,60,70,.18); }
+/* מזח: הדמויות עומדות על משטח העץ בשתי שורות (פרספקטיבה: האחורית קטנה וגבוהה יותר) */
+.avs.pick.on-dock { display: block; position: relative; width: 100%; max-width: 560px; margin: 15% auto 0; }
+.avs.pick.on-dock .dock-art { display: block; width: 100%; height: auto; pointer-events: none; }
+.dock-row { position: absolute; display: -webkit-box; display: -webkit-flex; display: flex; -webkit-justify-content: space-around; justify-content: space-around; -webkit-align-items: flex-end; align-items: flex-end; }
+.dock-row.back { left: 12%; right: 12%; bottom: 67%; z-index: 1; }
+.dock-row.front { left: 5%; right: 5%; bottom: 36%; z-index: 2; }
+.avs.pick.on-dock .avb { -webkit-flex: 0 0 22%; flex: 0 0 22%; width: 22%; height: auto; padding: 0; margin: 0; }
+.avs.pick.on-dock .avb img { display: block; width: 100%; height: auto; }
+.avs.pick.on-dock .dock-row.back .avb { -webkit-flex-basis: 23%; flex-basis: 23%; width: 23%; }
+.avs.pick.on-dock .avb:after { bottom: 1px; height: 10px; }
+/* אבני דרך במפה */
+.path-stone { position: absolute; width: 5.2%; height: auto; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); opacity: .8; pointer-events: none; -webkit-filter: drop-shadow(0 2px 1.5px rgba(80,50,15,.55)); filter: drop-shadow(0 2px 1.5px rgba(80,50,15,.55)); }
+.path-stone.walked { opacity: 1; }
+.station.on-stone { -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
+.station.on-stone .stone-wrap { position: relative; display: block; }
+.station.on-stone .marker.stone { display: block; width: 100%; height: auto; -webkit-filter: drop-shadow(0 3px 2px rgba(90,60,20,.3)); filter: drop-shadow(0 3px 2px rgba(90,60,20,.3)); }
+.station.on-stone.locked .marker.stone { opacity: .55; -webkit-filter: grayscale(.6); filter: grayscale(.6); }
+.station.on-stone.current .marker.stone { -webkit-filter: drop-shadow(0 0 4px #ffd25a) drop-shadow(0 0 10px rgba(255,200,60,.9)); filter: drop-shadow(0 0 4px #ffd25a) drop-shadow(0 0 10px rgba(255,200,60,.9)); }
+.station.on-stone .ic { position: absolute; }
+.station.on-stone .st-lock { left: 50%; top: 50%; width: 38%; height: 38%; margin: -22% 0 0 -19%; color: #6d6253; }
+.station.on-stone .st-flag { left: 44%; bottom: 38%; width: 56%; height: 56%; -webkit-filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+.station.on-stone .st-flag.current { color: #f2a81d; }
+.station.on-stone .st-flag.done { color: #3f9a5c; }
+.station.on-stone .st-done { right: 4%; top: 2%; width: 34%; height: 34%; padding: 3px; border-radius: 50%; background: #3f9a5c; color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.station.on-stone .sign { top: 78%; }
+/* אייקוני פרס קריאים על רקע בהיר */
+.chip .ci, .slots .slot, .gem-pop, .gem-row img, .badge img { -webkit-filter: drop-shadow(0 0 1px rgba(45,55,100,.75)) drop-shadow(0 1px 2px rgba(45,55,100,.45)); filter: drop-shadow(0 0 1px rgba(45,55,100,.75)) drop-shadow(0 1px 2px rgba(45,55,100,.45)); }
+.chip.pill { background: #eef1fa; }
+.slots .slot[src$="gem-empty.svg"] { opacity: .55; -webkit-filter: none; filter: none; }
+/* חגיגה: נצנוץ אחד ליד הפרס במקום קרני האור */
+.celebrate-stage .sparkle { position: absolute; left: 50%; top: 50%; width: 92%; max-width: 330px; height: auto; -webkit-transform: translate(-50%, -54%); transform: translate(-50%, -54%); pointer-events: none; -webkit-animation: sparkle-in .9s ease-out both; animation: sparkle-in .9s ease-out both; }
+@-webkit-keyframes sparkle-in { from { opacity: 0; -webkit-transform: translate(-50%, -54%) scale(.85); } to { opacity: 1; -webkit-transform: translate(-50%, -54%) scale(1); } }
+@keyframes sparkle-in { from { opacity: 0; transform: translate(-50%, -54%) scale(.85); } to { opacity: 1; transform: translate(-50%, -54%) scale(1); } }
+/* מיקוד מקלדת: מסגרת חמה ובולטת במקום הכחולה (לא מסירים מיקוד) */
+button:focus, a:focus, input:focus, select:focus { outline: 3px solid #c97f12; outline-offset: 3px; }
+.card.end.celebrate { position: relative; z-index: 61; } /* קונפטי הסיום מסביב לכרטיס, לא מעל הטקסט והכפתור */

@@ -37,7 +37,9 @@
       "art": {
         "map": "art/themes/nile/map.png",
         "thumb": "art/themes/nile/island-thumb.png",
-        "title": "art/themes/nile/title-bg.png"
+        "title": "art/themes/nile/title-bg.png",
+        "station": "art/themes/nile/stepping-stone.png",
+        "dock": "art/themes/nile/avatar-dock.png"
       }
     }
   }

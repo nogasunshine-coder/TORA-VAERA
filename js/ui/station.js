@@ -45,7 +45,7 @@ function showQuestion(ctx, wrap, isl, theme, s, title) {
   // --- ראש: חזרה, כותרת והתקדמות ---
   const pp = phaseProgress(s);
   const slots = h('div', { class: 'slots', 'aria-label': 'שאלה ' + (pp.index + 1) + ' מתוך ' + pp.total });
-  for (let i = 0; i < pp.total; i++) slots.appendChild(img(i < pp.index ? 'art/shared/gem.svg' : 'art/shared/gem-empty.svg', '', 'slot' + (i === pp.index ? ' now' : '')));
+  for (let i = 0; i < pp.total; i++) slots.appendChild(img(i < pp.index ? 'art/shared/gem.png' : 'art/shared/gem-empty.svg', '', 'slot' + (i === pp.index ? ' now' : '')));
   wrap.appendChild(h('div', { class: 'task-top' },
     h('button', { class: 'round-btn back', type: 'button', 'aria-label': 'חזרה למפה', onclick: () => { snd.tap(); ctx.go('island', { island: isl.id }); } }, icon('back')),
     h('div', { class: 'plaque' }, h('b', { text: title }),
@@ -90,7 +90,7 @@ function showQuestion(ctx, wrap, isl, theme, s, title) {
       e.newGem = newGem;
     }
     store.save();
-    snd.ok(); burst();
+    snd.ok(); burst(14, 0.12); // נצנוץ קטן ליד שורת היהלומים – לא מעל השאלה
     ctx.header();
     showSolved();
   }
@@ -100,7 +100,7 @@ function showQuestion(ctx, wrap, isl, theme, s, title) {
     guide.setAttribute('src', GUIDE.happy);
     clear(fb);
     const box = h('div', { class: 'good', role: 'status' });
-    if (e.newGem) box.appendChild(h('div', { class: 'gem-won' }, img('art/shared/gem.svg', '', 'gem-pop'), h('span', { text: 'יהלום חדש!' })));
+    if (e.newGem) box.appendChild(h('div', { class: 'gem-won' }, img('art/shared/gem.png', '', 'gem-pop'), h('span', { text: 'יהלום חדש!' })));
     else box.appendChild(h('div', { class: 'gem-won' }, h('span', { text: s.mode === 'adventure' ? 'נכון! ✓' : 'נכון! ✓ (אימון)' })));
     if (e.item.explain) box.appendChild(h('p', { class: 'x' }, rich(e.item.explain)));
     const last = s.i + 1 >= s.queue.length;
@@ -138,7 +138,7 @@ function finish(ctx, wrap, isl, s) {
   const ist = prog.islandState(p.id, isl.id);
   const theme = themeOf(ctx.content, isl);
   const happy = GUIDE.happy;
-  let title, text, where = null, main = 'art/shared/medal.svg', side = null, badge = null, gems = 0;
+  let title, text, where = null, main = 'art/shared/medal.png', side = null, badge = null, gems = 0;
   const weakLeft = Object.keys(s.results).filter(k => { const r = s.results[k]; return r[r.length - 1] !== 'independent'; }).length;
   if (s.mode === 'adventure') {
     prog.markStationDone(p.id, isl.id, s.station);
@@ -152,29 +152,29 @@ function finish(ctx, wrap, isl, s) {
     ist.finaleDone = true; ist.trophy = true;
     title = 'פתחת את האוצר!';
     text = 'השלמת את כל השביל של ' + isl.title + '. איזו הרפתקה!';
-    main = 'art/shared/chest-open.svg'; side = happy;
+    main = 'art/shared/chest-open.png'; side = happy;
     if (isl.finale.badge) badge = isl.finale.badge;
   } else {
     const got = prog.awardPracticeStar(p.id, isl.id, s.id);
     title = 'סבב האימון הושלם!';
     text = got ? 'קיבלת כוכב אימון' : 'כל הכבוד על התרגול!';
-    main = 'art/shared/star.svg'; side = happy;
+    main = 'art/shared/star.png'; side = happy;
   }
   s.done = true; ist.session = null;
   store.save();
   ctx.header();
-  snd.win(); bigBurst();
+  snd.win(); if (s.mode === 'practice') burst(); else bigBurst();
   clear(wrap); window.scrollTo(0, 0);
   const row = h('div', { class: 'gem-row', 'aria-hidden': 'true' });
-  for (let i = 0; i < Math.min(gems, 12); i++) { const g = img('art/shared/gem.svg', ''); g.setAttribute('style', 'animation-delay:' + (0.15 + i * 0.08) + 's;-webkit-animation-delay:' + (0.15 + i * 0.08) + 's'); row.appendChild(g); }
+  for (let i = 0; i < Math.min(gems, 12); i++) { const g = img('art/shared/gem.png', ''); g.setAttribute('style', 'animation-delay:' + (0.15 + i * 0.08) + 's;-webkit-animation-delay:' + (0.15 + i * 0.08) + 's'); row.appendChild(g); }
   wrap.appendChild(h('div', { class: 'card end celebrate', role: 'status' },
-    h('div', { class: 'celebrate-stage' }, img('art/ui/rays.svg', '', 'rays'), img(main, '', 'end-art'), side ? img(side, '', 'side r') : null,
-      s.mode === 'finale' ? img('art/shared/trophy.svg', '', 'side l') : null),
+    h('div', { class: 'celebrate-stage' }, img('art/ui/celebration.png', '', 'sparkle'), img(main, '', 'end-art'), side ? img(side, '', 'side r') : null,
+      s.mode === 'finale' ? img('art/shared/trophy.png', '', 'side l') : null),
     h('div', { class: 'ribbon' }, h('h2', { text: title })),
     where ? h('div', { class: 'where', text: where }) : null,
     h('p', { text: text }),
     gems ? row : null,
-    badge ? h('div', { class: 'badge' }, img(s.mode === 'finale' ? 'art/shared/trophy.svg' : 'art/shared/medal.svg', ''), h('span', { text: badge })) : null,
+    badge ? h('div', { class: 'badge' }, img(s.mode === 'finale' ? 'art/shared/trophy.png' : 'art/shared/medal.png', ''), h('span', { text: badge })) : null,
     weakLeft && s.mode !== 'finale' ? h('p', { class: 'soft', text: 'כמה שאלות נשמרו לחיזוק. הן יחזרו באתגר המסכם ובמצב אימון.' }) : null,
     h('button', { class: 'next', type: 'button', onclick: () => { snd.tap(); ctx.go('island', { island: isl.id }); } }, icon('map'), h('span', { class: 'ic-gap' }), 'חזרה למפת האי')));
 }
