@@ -104,7 +104,7 @@ function smooth(p) {
 
 /** אבנים קטנות לאורך השביל (Catmull-Rom), במרווח קבוע ביחידות של אחוזי מפה; מדלגים ליד התחנות. */
 function stonePath(path, cut, avoid) {
-  const out = [], SPACING = 3.2, CLEAR = 4.6;
+  const out = [], SPACING = 4.4, CLEAR = 5;
   const sx = 1, sy = 0.75; // המפה ביחס 3:4 – מרחק אמיתי
   let acc = SPACING / 2;
   for (let i = 0; i < path.length - 1; i++) {

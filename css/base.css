@@ -328,7 +328,7 @@ body.rm *, body.rm *:before, body.rm *:after { -webkit-animation: none !importan
 .title-guide { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-align-items: flex-end; align-items: flex-end; max-width: 520px; margin: 10px auto 0; text-align: right; }
 .title-guide .guide.big { width: 132px; height: 132px; -webkit-flex: none; flex: none; margin: 0 0 0 4px; -webkit-filter: drop-shadow(0 6px 6px rgba(40,60,70,.25)); filter: drop-shadow(0 6px 6px rgba(40,60,70,.25)); }
 .title-guide .bubble { box-shadow: 0 4px 12px rgba(40,60,70,.12); margin-bottom: 26px; }
-.pick { max-width: 560px; margin: 8px auto 0; }
+.pick { width: 100%; max-width: 600px; margin: 8px auto 0; }
 .pick-h { display: inline-block; margin: 0 0 6px; font-size: var(--fs-l); background: rgba(255,255,255,.85); border-radius: var(--r-pill); padding: 2px 16px; }
 .avs.pick { display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 2px; }
 .avs.pick .avb { width: auto; height: 104px; margin: 0; padding: 0; background: transparent; border: 0; border-radius: 0; position: relative; }
@@ -356,18 +356,19 @@ body { background-color: #fbf3e2; background-image: linear-gradient(180deg, #cfe
 /* ===================== ליטוש וארא ===================== */
 /* לוגו NI קטן על שלט הפתיחה */
 .ni-logo { display: block; width: 92px; height: auto; margin: 0 auto 8px; border-radius: 12px; box-shadow: 0 2px 6px rgba(40,60,70,.18); }
-/* מזח: הדמויות עומדות על משטח העץ בשתי שורות (פרספקטיבה: האחורית קטנה וגבוהה יותר) */
-.avs.pick.on-dock { display: block; position: relative; width: 100%; max-width: 560px; margin: 15% auto 0; }
-.avs.pick.on-dock .dock-art { display: block; width: 100%; height: auto; pointer-events: none; }
-.dock-row { position: absolute; display: -webkit-box; display: -webkit-flex; display: flex; -webkit-justify-content: space-around; justify-content: space-around; -webkit-align-items: flex-end; align-items: flex-end; }
-.dock-row.back { left: 12%; right: 12%; bottom: 67%; z-index: 1; }
-.dock-row.front { left: 5%; right: 5%; bottom: 36%; z-index: 2; }
-.avs.pick.on-dock .avb { -webkit-flex: 0 0 22%; flex: 0 0 22%; width: 22%; height: auto; padding: 0; margin: 0; }
-.avs.pick.on-dock .avb img { display: block; width: 100%; height: auto; }
-.avs.pick.on-dock .dock-row.back .avb { -webkit-flex-basis: 23%; flex-basis: 23%; width: 23%; }
-.avs.pick.on-dock .avb:after { bottom: 1px; height: 10px; }
+/* מזח: אביזר תפאורה מתחת לדמויות. שתי שורות מדורגות (זיגזג), השורה האחורית קטנה יותר.
+   מידות באחוזים מרוחב/גובה הבמה (גובה הבמה = 44% מהרוחב, כמו המזח ב-88% רוחב). */
+.avs.pick.on-dock { display: block; position: relative; width: 100%; max-width: 600px; margin: 12% auto 0; }
+.dock-stage { position: relative; width: 100%; padding-bottom: 44%; }
+.dock-stage .dock-art { position: absolute; left: 6%; bottom: 0; width: 88%; height: auto; pointer-events: none; }
+.avs.pick.on-dock .avb { position: absolute; -webkit-transform: translateX(-50%); transform: translateX(-50%); padding: 0; margin: 0; border: 0; background: transparent; border-radius: 0; }
+.avs.pick.on-dock .avb.front { width: 15%; height: 57%; z-index: 3; }
+.avs.pick.on-dock .avb.back { width: 12.5%; height: 43%; z-index: 2; }
+.avs.pick.on-dock .avb img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; -webkit-transform: translateX(-50%); transform: translateX(-50%); pointer-events: none; }
+.avs.pick.on-dock .avb.on img { -webkit-transform: translate(-50%, -5%) scale(1.06); transform: translate(-50%, -5%) scale(1.06); }
+.avs.pick.on-dock .avb:after { left: 2%; right: 2%; bottom: -3%; height: 8%; }
 /* אבני דרך במפה */
-.path-stone { position: absolute; width: 5.2%; height: auto; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); opacity: .8; pointer-events: none; -webkit-filter: drop-shadow(0 2px 1.5px rgba(80,50,15,.55)); filter: drop-shadow(0 2px 1.5px rgba(80,50,15,.55)); }
+.path-stone { position: absolute; width: 4.2%; height: auto; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); opacity: .8; pointer-events: none; -webkit-filter: drop-shadow(0 2px 1.5px rgba(80,50,15,.55)); filter: drop-shadow(0 2px 1.5px rgba(80,50,15,.55)); }
 .path-stone.walked { opacity: 1; }
 .station.on-stone { -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
 .station.on-stone .stone-wrap { position: relative; display: block; }
@@ -375,7 +376,7 @@ body { background-color: #fbf3e2; background-image: linear-gradient(180deg, #cfe
 .station.on-stone.locked .marker.stone { opacity: .55; -webkit-filter: grayscale(.6); filter: grayscale(.6); }
 .station.on-stone.current .marker.stone { -webkit-filter: drop-shadow(0 0 4px #ffd25a) drop-shadow(0 0 10px rgba(255,200,60,.9)); filter: drop-shadow(0 0 4px #ffd25a) drop-shadow(0 0 10px rgba(255,200,60,.9)); }
 .station.on-stone .ic { position: absolute; }
-.station.on-stone .st-lock { left: 50%; top: 50%; width: 38%; height: 38%; margin: -22% 0 0 -19%; color: #6d6253; }
+.station.on-stone .st-lock { left: 50%; top: 50%; width: 26%; height: 26%; margin: -16% 0 0 -13%; color: #6d6253; opacity: .85; }
 .station.on-stone .st-flag { left: 44%; bottom: 38%; width: 56%; height: 56%; -webkit-filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
 .station.on-stone .st-flag.current { color: #f2a81d; }
 .station.on-stone .st-flag.done { color: #3f9a5c; }

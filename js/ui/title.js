@@ -32,8 +32,13 @@ export default {
 
     const dock = theme.art && theme.art.dock; // מזח (nile): הדמויות עומדות עליו בשתי שורות
     const avs = h('div', { class: 'avs pick' + (dock ? ' on-dock' : ''), role: 'radiogroup', 'aria-label': 'הדמות שלך במסע' });
-    const rows = dock ? [h('div', { class: 'dock-row back' }), h('div', { class: 'dock-row front' })] : null;
-    if (dock) { avs.appendChild(img(dock, '', 'dock-art')); rows.forEach(r => avs.appendChild(r)); }
+    // קומפוזיציה על המזח: שתי שורות מדורגות (זיגזג). x = מרכז באחוזי רוחב; feet = קו הרגליים באחוזי גובה המזח.
+    // השורה הקדמית גדולה (25% מהרוחב), האחורית קטנה יותר (19%) – עומק. אזור הלחיצה = הגוף, לא כל התמונה.
+    const SPOT = [
+      { x: 14, feet: 68, front: true }, { x: 24.5, feet: 36 }, { x: 35, feet: 68, front: true }, { x: 45.5, feet: 36 },
+      { x: 56, feet: 68, front: true }, { x: 66.5, feet: 36 }, { x: 77, feet: 68, front: true }, { x: 87, feet: 36 }];
+    const stage = dock ? h('div', { class: 'dock-stage' }, img(dock, '', 'dock-art')) : null;
+    if (dock) avs.appendChild(stage);
     AVATARS.forEach((a, ai) => {
       const b = h('button', { type: 'button', class: 'avb' + (p.avatar === a ? ' on' : ''), role: 'radio', 'aria-checked': p.avatar === a ? 'true' : 'false', 'aria-label': 'דמות ' + a.slice(1) }, avatarImg(a));
       b.addEventListener('click', () => {
@@ -41,7 +46,12 @@ export default {
         avs.querySelectorAll('.avb').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
         b.classList.add('on'); b.setAttribute('aria-checked', 'true'); ctx.header();
       });
-      (rows ? rows[ai < 4 ? 0 : 1] : avs).appendChild(b);
+      if (stage) {
+        const sp = SPOT[ai];
+        b.className += sp.front ? ' front' : ' back';
+        b.setAttribute('style', 'left:' + sp.x + '%;bottom:' + (100 - sp.feet) + '%');
+        stage.appendChild(b);
+      } else avs.appendChild(b);
     });
     wrap.appendChild(h('div', { class: 'pick' }, h('h2', { class: 'pick-h', text: 'מי יוצאת למסע?' }), avs));
 
